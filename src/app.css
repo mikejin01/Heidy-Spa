@@ -22,24 +22,27 @@ input,select,textarea{font:inherit}
    Contrast to keep (WCAG): --on-band on --band >= 7:1; --brand, --accent-deep
    and --ink-soft on --paper >= 4.5:1. --accent may be lower (>= 3:1): it's
    for doodles and oversized display type only.
-   Placeholder palette: deep violet + orchid. */
+   Heidy Spa: the red and cream of their wall menu and sign, with the gold
+   of the ornaments in reception. Checked 2026-12-03: --on-band on --band
+   12.1:1; --brand 6.8, --accent-deep 6.4, --ink-soft 6.1 on --paper;
+   --accent 3.7. */
 :root{
-  --paper:#faf5f1;        /* page background */
-  --paper-2:#f2e8ef;      /* image backdrops */
-  --card:#fffdfb;         /* cards on paper and on bands */
-  --band:#42205f;         /* wave-band fill (about, services, footer) */
-  --brand:#5e2b88;        /* headings + buttons on paper: the logo's main colour */
-  --brand-dark:#3a1856;   /* hovers */
-  --doodle:#d3b6e4;       /* hand-drawn doodles */
-  --tint:#f1e4f4;         /* marquee strip, soft gradients */
-  --accent:#b44fc4;       /* sprigs, sparkles, stars, display accents */
-  --accent-deep:#8b2c94;  /* small labels on paper */
-  --accent-light:#eab9f3; /* accents on bands */
-  --ink:#2e2433;          /* body text */
-  --ink-soft:#6b5f74;     /* secondary text */
-  --on-band:#fcf4ee;      /* text over bands */
+  --paper:#fbf5ec;        /* page background */
+  --paper-2:#f4e7da;      /* image backdrops */
+  --card:#fffcf7;         /* cards on paper and on bands */
+  --band:#5c1519;         /* wave-band fill (about, services, footer) */
+  --brand:#a3242b;        /* headings + buttons on paper: the logo's main colour */
+  --brand-dark:#7a1a20;   /* hovers */
+  --doodle:#e9c9a6;       /* hand-drawn doodles */
+  --tint:#f6e6d8;         /* marquee strip, soft gradients */
+  --accent:#a87618;       /* sprigs, sparkles, stars, display accents */
+  --accent-deep:#7a5213;  /* small labels on paper */
+  --accent-light:#f2c76b; /* accents on bands */
+  --ink:#2e1f1e;          /* body text */
+  --ink-soft:#6e5856;     /* secondary text */
+  --on-band:#fbf3e8;      /* text over bands */
   --on-band-soft:color-mix(in srgb, var(--on-band) 84%, transparent);
-  --shadow:#28103a;       /* shadows + dialog backdrop: a near-black of --band */
+  --shadow:#2a0b0d;       /* shadows + dialog backdrop: a near-black of --band */
   --brand-gradient:linear-gradient(160deg,var(--brand) 12%,color-mix(in srgb,var(--brand),var(--accent)) 55%,var(--accent) 88%);
   --display:'Fraunces',Georgia,serif;
   --wordmark:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;

@@ -1,23 +1,25 @@
-// PAGE COPY — the sentences on the page, section by section (English only).
+// PAGE COPY — the sentences on the page, section by section (English, plus
+// the Chinese the business uses on its own signs).
 // Facts (phone, address, hours, services, rating, reviews) come from
 // business.js; anything here that mentions one is derived, not retyped.
 // Voice: write it in the business's own voice — take the adjectives from
 // their Google Business Profile description and social bios, and note the
 // voice in docs/content-brief.md.
-//
-// TEMPLATE: every sentence below is placeholder copy for an appointment
-// studio. Rewrite all of it for the business; keep the structure (the page
-// reads these keys).
+// Heidy Spa: plain, warm and direct — deep,
+// strong massage that relieves pain and stress, fair prices, open late.
 
-import { NAME, ADDRESS, PHONE, RATING, HOURS } from '$lib/business.js';
+import { NAME, NAME_ZH, ADDRESS, PHONE, RATING, HOURS, POLICIES, BOOKING, serviceById, formatTime } from '$lib/business.js';
 
 const openDaily = HOURS.reduce((n, h) => n + h.days.length, 0) === 7;
+const closes = formatTime(HOURS[0].closes); // "1:30 AM"
+const footPrice = `$${serviceById('foot').prices[0].price}`;
+const names = (...ids) => ids.map((id) => serviceById(id).name).join(' · ');
 
 export const COPY = {
 	announcement: {
-		text: 'By appointment — book online, text, or WhatsApp.',
+		text: `Open every day until ${closes} · Call to book`,
 		// phones: one line
-		short: 'Book, text, or WhatsApp',
+		short: `Open till ${closes} · Call`,
 		cta: PHONE.display
 	},
 	nav: [
@@ -31,39 +33,39 @@ export const COPY = {
 	book: 'Book an Appointment',
 	bookShort: 'Book',
 	// small spaced line under the header wordmark
-	logoSub: `${ADDRESS.city.toUpperCase()} · ${ADDRESS.region}`,
+	logoSub: `${NAME_ZH} · ${ADDRESS.city.toUpperCase()}`,
 	hero: {
 		// the two giant display lines in the hero (keep each short)
-		line1: 'Slow down,',
-		line2: 'and feel better.',
-		eyebrow: `${ADDRESS.city}, ${ADDRESS.region}`,
-		sub: `One or two sentences on what ${NAME} offers, where, and why guests love it — the line that makes someone book.`,
+		line1: 'Deep pressure,',
+		line2: 'open late.',
+		eyebrow: `${NAME_ZH} · ${ADDRESS.city}, ${ADDRESS.region}`,
+		sub: `Strong, deep body work and ${footPrice} hour-long foot rubs in the heart of ${ADDRESS.city} — made to work out pain, stress and tight muscles. Open every day until ${closes}.`,
 		view: 'See Services',
 		// visually hidden SEO H1
-		h1: `${NAME} — Appointment Studio in ${ADDRESS.city}, ${ADDRESS.region}`,
-		imageAlt: 'Describe the hero photo for screen readers',
+		h1: `${NAME} ${NAME_ZH} — Massage in ${ADDRESS.city}, ${ADDRESS.region}`,
+		imageAlt: 'A therapist rubbing a client’s foot on a towel-draped lap',
 		// proof points under the hero buttons (the first links to Google)
-		trust: [`${RATING.score} on ${RATING.source} · ${RATING.count} reviews`, 'By appointment', 'Private, unhurried sessions']
+		trust: [`${RATING.score} on ${RATING.source} · ${RATING.count} reviews`, `Open daily till ${closes}`, 'Foot and body massage']
 	},
 	about: {
 		eyebrow: `About ${NAME}`,
-		title: 'A calm place, just for you.',
+		title: 'Massage that works out the knots.',
 		paragraphs: [
-			`Who ${NAME} is and where to find them: the people behind it, the neighbourhood, and what makes the space feel different the moment you walk in.`,
-			'How a visit works: what happens first, how the service is tailored to each guest, and the care that goes into the details.',
-			'What guests can expect to leave with — the feeling the business wants every visit to end on.'
+			`${NAME} ${NAME_ZH} is a massage spa down the stairs at ${ADDRESS.street} in ${ADDRESS.city}, run by owner Heidy and the team. Our methods are deep and hard on purpose — to relieve pain, stress and the tension you carry around all week.`,
+			'Tell us where it hurts and how much pressure you like. Foot rubs start with a warm soak; body work moves from the shoulders and back down to the legs. Your therapist checks in on the pressure as they go.',
+			`We keep it simple: honest work at fair prices, every day until ${closes}. Come after work, after a show, or after a long day on your feet.`
 		],
-		quote: '“A short line the business would put on the wall.”',
+		quote: '“Deep, hard massage — to relieve your pain and stress.”',
 		cta: 'Plan Your Visit',
-		imageAlt: 'Describe the about photo for screen readers',
+		imageAlt: 'Heidy Spa’s reception corner: a vase of fresh flowers on the table, red chairs and a shelf of gold ornaments',
 		stats: [
 			{ stat: `${RATING.score}★`, label: `${RATING.source} rating` },
 			{ stat: String(RATING.count), label: `${RATING.source} reviews` },
-			{ stat: '1:1', label: 'Private sessions' },
-			openDaily ? { stat: '7', label: 'Days a week' } : { stat: 'Easy', label: 'Online booking' }
+			{ stat: footPrice, label: 'Hour-long foot rub' },
+			openDaily ? { stat: '7', label: 'Days a week' } : { stat: closes, label: 'Open late' }
 		]
 	},
-	marquee: ['Slow down, and feel better', 'Signature · Classic · Deluxe · Express', `${ADDRESS.street}, ${ADDRESS.city}`],
+	marquee: ['Deep pressure, open late', names('body', 'foot', 'cupping', 'scraping'), `${ADDRESS.street}, ${ADDRESS.city}`],
 	reviews: {
 		eyebrow: 'Guest reviews',
 		title: 'In their words',
@@ -72,14 +74,14 @@ export const COPY = {
 		srGoogle: 'Review from Google'
 	},
 	services: {
-		eyebrow: 'What we offer',
+		eyebrow: '价目表 · Price list',
 		title: 'Services',
 		// titles of the two menu cards (SERVICES `group` in business.js)
-		primaryTitle: 'Main services',
-		secondaryTitle: 'Extras',
+		primaryTitle: 'Massage',
+		secondaryTitle: 'Add-ons',
 		// shown in the price column for any service without `prices` yet
-		noPrice: 'Text for rates',
-		ratesNote: 'Rates depend on the service and length — text or WhatsApp for anything not listed.',
+		noPrice: 'Call for rates',
+		ratesNote: `Tip is at least $${POLICIES.tipPerHour} for each hour of massage. After ${formatTime(POLICIES.lateFrom)}, late-night rates apply (tip included) — ask when you call.`,
 		outcallsNote: 'Prefer to stay in? Most services are also available as an out-call.',
 		outcallsLink: 'About out-calls'
 	},
@@ -87,26 +89,26 @@ export const COPY = {
 		eyebrow: 'Visit',
 		title: `Find us in ${ADDRESS.city}`,
 		directions: 'Get Directions',
-		labels: { call: 'Call or text', whatsapp: 'WhatsApp', instagram: 'Instagram' },
+		labels: { call: 'Call to book', whatsapp: 'WhatsApp', instagram: 'Instagram' },
 		hoursTitle: 'Hours',
 		bookOnline: 'Book an Appointment',
-		text: 'Text Us'
+		text: 'Call Us'
 	},
 	// only shown when BOOKING.outcalls is true
 	outcalls: {
 		eyebrow: 'Out-calls',
 		title: 'We’ll come to you.',
-		body: `Can’t make it in? Book an out-call and ${NAME} comes to your home or hotel — the same care, with nowhere to be afterward.`,
-		perks: ['Home and hotel visits — say where the business travels', 'Send your address or hotel with a preferred time'],
+		body: `Can’t make it to ${ADDRESS.city}? Book an out-call and ${NAME} comes to your home or hotel.`,
+		perks: ['Home and hotel visits', 'Send your address or hotel with a preferred time'],
 		claim: 'Book an Out-call',
 		whatsapp: 'Message on WhatsApp',
-		reassurance: 'Travel times and availability vary — we’ll confirm by message.',
-		imageAlt: 'Describe the out-calls photo for screen readers'
+		reassurance: 'Travel times and availability vary — we’ll confirm by phone.',
+		imageAlt: 'A client lying face-down with hot stones along her spine'
 	},
 	footer: {
-		tagline: 'Slow down, and feel better.',
+		tagline: 'Deep pressure, open late.',
 		servicesTitle: 'Services',
-		studioTitle: 'Studio',
+		studioTitle: 'Spa',
 		studio: [
 			{ label: 'About', href: '#about' },
 			{ label: 'Reviews', href: '#reviews' },
@@ -116,9 +118,9 @@ export const COPY = {
 		],
 		visitTitle: 'Visit',
 		hoursTitle: 'Hours',
-		legal: `© ${new Date().getFullYear()} ${NAME}. All rights reserved.`,
+		legal: `© ${new Date().getFullYear()} ${NAME} ${NAME_ZH}. All rights reserved.`,
 		// a one-line note the business's field needs (health, results), or ''
-		disclaimer: 'Please tell us about injuries, pregnancy, or health conditions before your appointment.'
+		disclaimer: 'Therapeutic massage only — no sexual services. Please keep your underwear on during body work.'
 	},
 	booking: {
 		steps: ['Service', 'Date & time', 'Your details'],
@@ -127,7 +129,7 @@ export const COPY = {
 		// step 1
 		serviceTitle: 'Choose a service',
 		where: 'Where would you like your session?',
-		whereStudio: 'At the studio',
+		whereStudio: 'At the spa',
 		whereStudioNote: `${ADDRESS.street}, ${ADDRESS.city}`,
 		whereOutcall: 'Out-call',
 		whereOutcallNote: 'Your home or hotel',
@@ -157,13 +159,15 @@ export const COPY = {
 		address: 'Address or hotel',
 		addressPlaceholder: 'Street, apt / hotel and room number',
 		notes: 'Notes (optional)',
-		notesPlaceholder: 'Pressure preference, areas to focus on, anything to avoid…',
+		notesPlaceholder: 'Pressure (strong, medium, light), sore spots, anything to avoid…',
 		notesLeft: (n) => `${n} character${n === 1 ? '' : 's'} left`,
 		errName: 'Please tell us your name.',
 		errPhone: 'Please enter a 10-digit US phone number we can text.',
 		errEmail: 'Please check your email address.',
 		errAddress: 'Please add the address or hotel for your out-call.',
-		fine: 'We’ll confirm your time by text. Nothing is charged online.',
+		fine: BOOKING.demo
+			? 'This is a preview of the booking form: nothing is sent or charged.'
+			: 'We’ll confirm your time by phone. Nothing is charged online.',
 		confirm: 'Confirm Booking',
 		// summary panel
 		summaryTitle: 'Appointment summary',
@@ -171,8 +175,10 @@ export const COPY = {
 		pickService: 'No service chosen yet',
 		pickTime: 'Date & time not chosen yet',
 		// after Confirm
-		doneTitle: 'Almost done!',
-		doneBody: 'WhatsApp is open with your booking request — tap send and we’ll text you to confirm your time.',
+		doneTitle: BOOKING.demo ? 'Thank you!' : 'Almost done!',
+		doneBody: BOOKING.demo
+			? `This booking form is a preview, so no request was sent. To book now, call ${PHONE.display}.`
+			: 'WhatsApp is open with your booking request — tap send and we’ll call or text to confirm your time.',
 		doneFallback: 'WhatsApp didn’t open?',
 		doneFallbackLink: 'Open it here',
 		// the message the studio receives; `r` is the finished request
@@ -194,8 +200,8 @@ export const COPY = {
 	},
 	seo: {
 		// "<Name> | <what it is> in <neighbourhood>, <city>" — under ~60 characters
-		title: `${NAME} | Appointment Studio in ${ADDRESS.city}, ${ADDRESS.region}`,
+		title: `${NAME} ${NAME_ZH} | Massage in ${ADDRESS.city}, ${ADDRESS.region}`,
 		// ~150 characters: services, place, proof, how to book
-		description: `Book your next appointment at ${NAME}, ${ADDRESS.oneLine}. ${RATING.score}★ on ${RATING.source}. Book online, text, or WhatsApp ${PHONE.display}.`
+		description: `Deep body work, ${footPrice} foot rubs, cupping and gua sha at ${ADDRESS.street}, ${ADDRESS.city}. ${RATING.score}★ on ${RATING.source}. Open daily till ${closes}. Call ${PHONE.display}.`
 	}
 };

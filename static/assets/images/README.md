@@ -1,14 +1,15 @@
 # Site images
 
-TEMPLATE: free-license stock placeholders (massage / spa themed). Replace them with the business's own photos where possible, or with stock that fits the business; keep this table current: every image on the site, where it came from, and its license.
-
+Every image on the site, where it came from, and its license. The business's
+own photos come from the "By owner" tab of its Google Business Profile; the
+rest is free-license stock. Checked 2026-12-03.
 
 | File | What it shows | Source | Photographer | License |
 |---|---|---|---|---|
-| `hero.jpg` | Therapist's oiled hands on a woman's back; client face-down, candle bokeh behind | https://www.pexels.com/photo/a-masseuse-massaging-a-woman-6629610/ | Kaboompics | Pexels License |
-| `about.jpg` | Close-up of a hand resting on a towel-draped shoulder, dim warm room | https://www.pexels.com/photo/close-up-shot-of-a-person-massaging-the-shoulder-of-an-another-person-6188052/ | Tima Miroshnichenko | Pexels License |
-| `feature.jpg` (out-calls) | Woman face-down with a row of black hot stones on her spine, dim treatment room | https://unsplash.com/photos/a-woman-laying-on-a-bed-with-hot-stones-on-her-back-_TyrA1RUaiI | Taylor Heery | Unsplash License |
-| `detail-1.jpg` | Unlabeled amber dropper bottle with eucalyptus and a rolled grey towel | https://www.pexels.com/photo/amber-glass-bottle-with-black-dropper-7795793/ | Alesia Kozik | Pexels License |
+| `hero.jpg` | Therapist rubbing a client's foot on a towel-draped lap, warm light | https://www.pexels.com/photo/people-during-feet-massage-19695971/ | Jonathan Borba | Pexels License |
+| `about.jpg` | Heidy Spa's reception corner: a vase of flowers on the glass table, red and grey chairs, a shelf of gold ornaments | Owner photo on the Google Business Profile (Jul 2022) | Heidy Spa | Business's own photo |
+| `detail-1.jpg` | Glass cupping cups on a client's back, therapist's hand beside them | https://www.pexels.com/photo/cupping-therapy-and-massage-8312867/ | RDNE Stock project | Pexels License |
 | `detail-2.jpg` | Stack of black basalt stones with star anise on white | https://www.pexels.com/photo/a-stack-of-stones-on-white-surface-near-the-star-anise-6560285/ | Anna Tarazevich | Pexels License |
-| `detail-3.jpg` | Ceramic oil burner with a lit tealight, rolled towels on dark wood | https://www.pexels.com/photo/white-candle-holder-on-wooden-surface-6186740/ | Tima Miroshnichenko | Pexels License |
-| `detail-4.jpg` | Single lit candle in a glass on a wooden slat bench, dim and soft | https://unsplash.com/photos/a-lit-candle-in-a-glass-on-a-wooden-table-8o3CKlJmjLs | Alexandr Popadin | Unsplash License |
+| `detail-3.jpg` | Foot rub beside dark soak basins on a wooden floor | https://www.pexels.com/photo/woman-massaging-foot-of-a-man-19695978/ | Jonathan Borba | Pexels License |
+| `detail-4.jpg` | Amber essential-oil dropper bottle with eucalyptus and a rolled grey towel (square crop) | https://www.pexels.com/photo/amber-glass-bottle-with-black-dropper-7795793/ | Alesia Kozik | Pexels License |
+| `feature.jpg` | Not shown: the out-calls section is off (`BOOKING.outcalls: false`). Woman face-down with hot stones on her spine | https://unsplash.com/photos/a-woman-laying-on-a-bed-with-hot-stones-on-her-back-_TyrA1RUaiI | Taylor Heery | Unsplash License |

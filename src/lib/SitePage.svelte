@@ -148,7 +148,7 @@
 			<span class="il-price-opts">
 				{#each s.prices as p}
 					<span class="il-price-opt">
-						<span class="il-price-min">{p.min} min</span>
+						{#if p.min}<span class="il-price-min">{p.min} min</span>{/if}
 						<span class="il-price-val">${p.price}</span>
 					</span>
 				{/each}
@@ -384,10 +384,12 @@
 			</div>
 			<div class="il-reviews-more" use:reveal>
 				<a class="il-btn" href={LINKS.google} target="_blank" rel="noopener noreferrer">{C.reviews.google} ↗</a>
-				<a class="il-btn il-btn-ig" href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">
-					<span class="il-btn-glyph">{@render glyph('instagram')}</span>
-					{SOCIAL.instagram.handle} ↗
-				</a>
+				{#if SOCIAL.instagram}
+					<a class="il-btn il-btn-ig" href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">
+						<span class="il-btn-glyph">{@render glyph('instagram')}</span>
+						{SOCIAL.instagram.handle} ↗
+					</a>
+				{/if}
 			</div>
 		</section>
 
@@ -447,14 +449,18 @@
 							<span class="il-contact-label">{C.visit.labels.call}</span>
 							<a href={PHONE.tel}>{PHONE.display}</a>
 						</li>
-						<li>
-							<span class="il-contact-label">{C.visit.labels.whatsapp}</span>
-							<a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer">{PHONE.display}</a>
-						</li>
-						<li>
-							<span class="il-contact-label">{C.visit.labels.instagram}</span>
-							<a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">{SOCIAL.instagram.handle}</a>
-						</li>
+						{#if PHONE.whatsapp}
+							<li>
+								<span class="il-contact-label">{C.visit.labels.whatsapp}</span>
+								<a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer">{PHONE.display}</a>
+							</li>
+						{/if}
+						{#if SOCIAL.instagram}
+							<li>
+								<span class="il-contact-label">{C.visit.labels.instagram}</span>
+								<a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">{SOCIAL.instagram.handle}</a>
+							</li>
+						{/if}
 					</ul>
 
 					<div class="il-hours">
@@ -473,7 +479,7 @@
 
 					<div class="il-visit-cta">
 						<button class="il-btn il-btn-fill" onclick={() => openBooking()}>{C.visit.bookOnline}</button>
-						<a class="il-btn" href={PHONE.sms}>{C.visit.text}</a>
+						<a class="il-btn" href={PHONE.tel}>{C.visit.text}</a>
 					</div>
 				</div>
 
@@ -513,7 +519,9 @@
 						</ul>
 						<div class="il-offer-cta">
 							<button class="il-btn il-btn-fill" onclick={() => openBooking('', 'outcall')}>{C.outcalls.claim}</button>
-							<a class="il-btn" href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer">{C.outcalls.whatsapp} ↗</a>
+							{#if PHONE.whatsapp}
+								<a class="il-btn" href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer">{C.outcalls.whatsapp} ↗</a>
+							{/if}
 						</div>
 						<p class="il-offer-reassure">{C.outcalls.reassurance}</p>
 					</div>
@@ -553,8 +561,10 @@
 				<address>
 					{ADDRESS.lines[0]}<br />
 					{ADDRESS.lines[1]}<br />
-					<a href={PHONE.tel}>{PHONE.display}</a><br />
-					<a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">{SOCIAL.instagram.handle}</a>
+					<a href={PHONE.tel}>{PHONE.display}</a>
+					{#if SOCIAL.instagram}
+						<br /><a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">{SOCIAL.instagram.handle}</a>
+					{/if}
 				</address>
 			</div>
 			<div class="il-footer-col">
@@ -575,9 +585,11 @@
 					{@render glyph(key)}
 				</a>
 			{/each}
-			<a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp — {PHONE.display}">
-				{@render glyph('whatsapp')}
-			</a>
+			{#if PHONE.whatsapp}
+				<a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp — {PHONE.display}">
+					{@render glyph('whatsapp')}
+				</a>
+			{/if}
 			<a href={LINKS.google} target="_blank" rel="noopener noreferrer" aria-label="Google reviews">
 				{@render googleG()}
 			</a>

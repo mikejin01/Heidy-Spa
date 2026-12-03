@@ -4,66 +4,67 @@
 // the JSON-LD schema are all generated from them. Prose lives in copy.js.
 // Where each fact came from, and what's still unconfirmed:
 // docs/content-brief.md.
-//
-// TEMPLATE: everything below is placeholder content. The phone number is a
-// fictional 555-01xx number, so no booking reaches a real person.
 
 import { base } from '$app/paths';
 
-export const NAME = 'Your Business';
+// The wordmark spells NAME in a Latin display face, so the Chinese name sits
+// beside it (logo line, page title, schema) rather than inside it.
+export const NAME = 'Heidy Spa';
+export const NAME_ZH = '养生堂';
+// as the Google listing writes it
+export const LISTED_NAME = 'Heidy &养生堂 Spa';
 
 export const ADDRESS = {
-	street: '123 Main St',
-	city: 'Anytown',
+	street: '35-26 Union St',
+	city: 'Flushing',
 	region: 'NY',
-	zip: '10001',
-	geo: { lat: 40.7128, lng: -74.006 },
+	zip: '11354',
+	geo: { lat: 40.7646588, lng: -73.8282839 },
 	// a line under the address: floor, entrance, buzzer
-	unitNote: 'Ground floor — look for the sign by the door.',
-	transit: 'A short walk from the nearest subway stop. Street parking nearby.'
+	unitNote: 'Basement level, down the stairs — look for the Heidy sign and the OPEN light.',
+	transit: 'About a 10-minute walk from the Flushing–Main St 7 train.'
 };
 ADDRESS.lines = [ADDRESS.street, `${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.zip}`];
 ADDRESS.oneLine = ADDRESS.lines.join(', ');
 
 export const PHONE = {
-	display: '(555) 555-0123',
-	e164: '+15555550123'
+	display: '(929) 888-3116',
+	e164: '+19298883116'
 };
 PHONE.tel = `tel:${PHONE.e164}`;
 PHONE.sms = `sms:${PHONE.e164}`;
-// booking requests open WhatsApp to this number (see BookingModal)
-PHONE.whatsapp = `https://wa.me/${PHONE.e164.slice(1)}`;
+// '' while WhatsApp is unconfirmed: hides the WhatsApp links. Set it to
+// `https://wa.me/${PHONE.e164.slice(1)}` once they confirm.
+PHONE.whatsapp = '';
 
-// `instagram` is required (Reviews, Visit and the footer link to it). The
-// footer draws icons for instagram, facebook and tiktok; drop the ones the
-// business doesn't use.
-export const SOCIAL = {
-	instagram: { label: 'Instagram', handle: '@yourbusiness', url: 'https://www.instagram.com/' },
-	facebook: { label: 'Facebook', handle: 'yourbusiness', url: 'https://www.facebook.com/' },
-	tiktok: { label: 'TikTok', handle: '@yourbusiness', url: 'https://www.tiktok.com/' }
-};
+// Linked from Reviews, Visit and the footer when present; the footer draws
+// icons for instagram, facebook and tiktok. None are known yet.
+export const SOCIAL = {};
 
 export const LINKS = {
 	// the Google Business Profile listing itself (reviews, photos, directions)
-	google: 'https://www.google.com/maps',
+	google: 'https://maps.app.goo.gl/7ky9zc3MbygERrDs7',
 	directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS.oneLine)}`,
 	mapEmbed: `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.oneLine)}&output=embed`
 };
 
 // Google rating — a snapshot; update the count now and then.
-export const RATING = { score: '5.0', count: 100, source: 'Google', asOf: '2026-01-01' };
+export const RATING = { score: '4.7', count: 751, source: 'Google', asOf: '2026-12-03' };
 
 // 24-hour "HH:MM"; a close past midnight is fine.
 export const HOURS = [
 	{
-		label: 'Monday – Saturday',
-		days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+		label: 'Every day',
+		days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
 		opens: '10:00',
-		closes: '20:00'
-	},
-	{ label: 'Sunday', days: ['Sunday'], opens: '11:00', closes: '18:00' }
+		closes: '01:30'
+	}
 ];
-export const HOURS_NOTE = 'By appointment — book online, text, or WhatsApp.';
+export const HOURS_NOTE = 'Open late, every day. Call ahead to book your time.';
+
+// From the price list on the wall: the tip floor per hour of massage, and
+// the hour after which the handwritten late-night rates apply.
+export const POLICIES = { tipPerHour: 15, lateFrom: '23:00' };
 
 // Booking calendar. Time slots are generated from HOURS — the form collects
 // a request and the business confirms it by message, so these only shape
@@ -77,7 +78,10 @@ export const BOOKING = {
 	// true: the business also comes to the guest (home / hotel). Shows the
 	// Out-calls section, its nav links, and the studio-or-out-call choice in
 	// the booking form. false hides all of them.
-	outcalls: true
+	outcalls: false,
+	// true: a demo site — Confirm sends nothing and shows a thank-you that
+	// says so. false: Confirm opens WhatsApp (PHONE.whatsapp) with the request.
+	demo: true
 };
 
 /** "23:00" → "11:00 PM" */
@@ -89,105 +93,106 @@ export function formatTime(hhmm) {
 // Order here is the order on the menu, in the booking form, and in the
 // footer. `group` picks the menu card: 'primary' (the large card) or
 // 'secondary' (the side card); card titles are in copy.js → services.
-// `prices: [{ min: 60, price: 90 }, …]` shows a price per length; leave it
-// empty and the menu shows a Book button instead ("text for rates").
+// `prices: [{ min: 60, price: 90 }, …]` shows a price per length (leave out
+// `min` for a flat add-on price); leave it empty and the menu shows a Book
+// button instead ("call for rates").
 export const SERVICES = [
 	{
-		id: 'signature',
+		id: 'body',
 		group: 'primary',
-		name: 'Signature Service',
-		note: 'One line on what it is and who it’s for',
+		name: 'Body Work',
+		note: '全身按摩 · Full-body massage, deep and strong',
 		prices: [
-			{ min: 60, price: 90 },
-			{ min: 90, price: 130 }
+			{ min: 30, price: 25 },
+			{ min: 60, price: 40 },
+			{ min: 90, price: 60 }
 		]
 	},
 	{
-		id: 'classic',
+		id: 'foot',
 		group: 'primary',
-		name: 'Classic Service',
-		note: 'The everyday favourite, in a few words',
-		prices: [{ min: 60, price: 80 }]
+		name: 'Foot Rub',
+		note: '脚底按摩 · Foot reflexology after a warm soak',
+		prices: [{ min: 60, price: 20 }]
 	},
 	{
-		id: 'deluxe',
+		id: 'lymphatic',
 		group: 'primary',
-		name: 'Deluxe Service',
-		note: 'The longer, more indulgent version',
-		prices: []
+		name: 'Lymphatic Massage',
+		note: 'Lymphatic drainage massage',
+		prices: [{ min: 60, price: 60 }]
 	},
 	{
-		id: 'express',
-		group: 'primary',
-		name: 'Express Service',
-		note: 'A quick visit for a busy day',
-		prices: []
-	},
-	{
-		id: 'add-on',
+		id: 'scraping',
 		group: 'secondary',
-		name: 'Add-on Treatment',
-		note: 'Something guests add to another service',
-		prices: []
+		name: 'Scraping (Gua Sha)',
+		note: '刮痧 · Traditional skin scraping',
+		prices: [{ price: 20 }]
 	},
 	{
-		id: 'specialty',
+		id: 'cupping',
 		group: 'secondary',
-		name: 'Specialty Service',
-		note: 'A smaller offering that rounds out the menu',
-		prices: []
+		name: 'Cupping',
+		note: '拔罐 · Glass cups on the back',
+		prices: [{ price: 20 }]
+	},
+	{
+		id: 'oils',
+		group: 'secondary',
+		name: 'Essential Oils',
+		note: '精油 · Aromatic oil with your massage',
+		prices: [{ price: 20 }]
 	}
 ];
 
 export const serviceById = (id) => SERVICES.find((s) => s.id === id);
 
 // Real Google reviews, quoted verbatim; "…" marks a trim. Names are
-// shortened to a first name and initial. TEMPLATE: samples only — never
-// publish these; replace them with the business's own reviews.
+// shortened to a first name and initial.
 export const REVIEWS = [
 	{
 		source: 'google',
-		name: 'Sample A.',
-		text: 'Sample review. Replace with a real Google review, quoted word for word — a longer one reads best here: what the guest came in for, how they were looked after, and how they felt when they left. Trim the middle with “…” if it runs long.'
+		name: 'Francis D.',
+		text: "It was me and my wife's first time here. We came for the one hour foot massage. The staff was friendly and attentive. Heidy (the owner) was great as well. Offered us water and snacks during our massage and made sure everything was going well. Literally the best foot massage we've ever had. … Left the place with our feet feeling brand new."
 	},
 	{
 		source: 'google',
-		name: 'Sample B.',
-		text: 'Sample review. A short, specific one works well next to a long one — the problem they had and how it was solved.'
+		name: 'Jason C.',
+		text: 'Great foot massages. Strong pressure and great prices. There’s a tv you can watch while massaging or just close your eyes and relax.'
 	},
 	{
 		source: 'google',
-		name: 'Sample C.',
-		text: 'Sample review. Pick reviews that talk about the service, the care and the space, so the wall covers different reasons to book.'
+		name: 'Som B.',
+		text: 'Great massage here! I’ve been coming here for a long time and always have a wonderful experience. The massages are excellent, and the place is always clean, comfortable, and well maintained. Highly recommend!'
 	},
 	{
 		source: 'google',
-		name: 'Sample D.',
-		text: 'Sample review. A guest describing the whole experience from start to finish — the welcome, the session itself, and the feeling afterward. Medium-long reviews keep the wall balanced.'
+		name: 'Trifon G.',
+		text: 'This place is amazing! The owner is super sweet and checks on you in the first 15 minutes of your massage to make sure it’s to your liking. I always enjoy a strong massage and for sure know how to work out all the kinks in my body. The prices are fantastic as well. … It’s ALWAYS a fantastic massage! Definitely go treat yourself!!'
 	},
 	{
 		source: 'google',
-		name: 'Sample E.',
-		text: 'Sample review. One that mentions the people — how attentive, kind or professional the staff were.'
+		name: 'Arkei A.',
+		text: 'Hidden gem! I’ve been going to Ken for massages for a long time, and the experience is always excellent. He’s professional, knowledgeable, and does a great job targeting areas of tension. I always leave feeling much better than when I arrived. Highly recommended!'
 	},
 	{
 		source: 'google',
-		name: 'Sample F.',
-		text: 'Sample review. A clear recommendation in a sentence or two. Highly recommended!'
+		name: 'Warton D.',
+		text: "I came with my girlfriend based on the great Google reviews and I was blown away. I got a 30 minute foot massage and a 60 minute back massage and had one of the best massages I've ever had from Can. He was incredibly knowledgeable and helped fix my tennis shoulder pains. The pricing was very reasonable as well! Would recommend"
 	},
 	{
 		source: 'google',
-		name: 'Sample G.',
-		text: 'Sample review. A returning guest — they keep coming back.'
+		name: 'Jessica D.',
+		text: 'I’ve been here at least 3x times with my friends and also by myself! … The owner is very sweet and hospitable and I would say all the massage therapists I’ve had were excellent! I have a desk job and take ballet class very often so I love coming here to relax! I usually fall asleep in the middle of the massage and leave very happy.'
 	},
 	{
 		source: 'google',
-		name: 'Sample H.',
-		text: 'Sample review. A first-timer who was nervous and ended up at ease — a good one to end the wall on.'
+		name: 'Lindsay R.',
+		text: "Went today for the first time. I am a singer and just did 8 shows in a row. Needless to say my feet were tired. The massage was amazing!! Thank you Lewis. I will definitely be returning soon. … It's clean and relaxing. I got 30 minute foot And 30 minutes body work. Both were amazing. Next time I will do full body!"
 	}
 ];
 
-// Free-license stock until the business supplies photos — sources and
+// The business's own photo (about) and free-license stock — sources and
 // licenses in static/assets/images/README.md.
 const ASSETS = `${base}/assets`;
 const IMG = `${ASSETS}/images`;
@@ -225,8 +230,10 @@ export const SCHEMA = {
 	// the closest schema.org type: DaySpa, BeautySalon, NailSalon, HairSalon,
 	// HealthAndBeautyBusiness, or plain LocalBusiness
 	'@type': 'HealthAndBeautyBusiness',
-	name: NAME,
-	description: 'One or two sentences: what the business offers, where, and how to book.',
+	name: `${NAME} ${NAME_ZH}`,
+	alternateName: LISTED_NAME,
+	description: 'Deep, strong body massage, foot reflexology, cupping and gua sha in a basement spa on Union St in Flushing, Queens. Open every day until 1:30 AM; call to book.',
+	priceRange: '$',
 	telephone: PHONE.e164,
 	address: {
 		'@type': 'PostalAddress',

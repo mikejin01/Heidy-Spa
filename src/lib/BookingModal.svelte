@@ -10,6 +10,7 @@
 	// studio's own booking channel — with the whole request filled in. The
 	// studio then confirms the time by message. Swap `deliver()` for a form
 	// service if they want requests to arrive without the WhatsApp step.
+	// With BOOKING.demo on, Confirm sends nothing and the thank-you says so.
 	import { tick, untrack } from 'svelte';
 	import { booking, closeBooking } from '$lib/booking.svelte.js';
 	import { mask } from '$lib/actions.js';
@@ -248,6 +249,7 @@
 		done = true;
 	}
 	function deliver(body) {
+		if (BOOKING.demo || !PHONE.whatsapp) return;
 		waLink = `${PHONE.whatsapp}?text=${encodeURIComponent(body)}`;
 		window.open(waLink, '_blank', 'noopener');
 	}
@@ -355,7 +357,9 @@
 							<div class="bk-done-mark">{@render icon('check')}</div>
 							<h3 id="bk-title" tabindex="-1" bind:this={heading}>{C.doneTitle}</h3>
 							<p>{C.doneBody}</p>
-							<p class="bk-done-fallback">{C.doneFallback} <a href={waLink} target="_blank" rel="noopener noreferrer">{C.doneFallbackLink}</a></p>
+							{#if waLink}
+								<p class="bk-done-fallback">{C.doneFallback} <a href={waLink} target="_blank" rel="noopener noreferrer">{C.doneFallbackLink}</a></p>
+							{/if}
 						</div>
 					{:else if step === 1}
 						<!-- ---------- 1 · service ---------- -->

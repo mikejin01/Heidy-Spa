@@ -1,27 +1,15 @@
-# demo-template-illustrative
+# Heidy Spa 养生堂
 
-Starter for a quick one-page demo site built from a business's **Google
-Business Profile** and social media — for appointment businesses such as
-spas, salons and studios. A fully static **SvelteKit (Svelte 5)** site with a
-three-step booking dialog, deployed to **GitHub Pages**.
+One-page demo site for Heidy Spa 养生堂, a foot and body massage spa at
+35-26 Union St (basement), Flushing, NY. Static **SvelteKit (Svelte 5)**,
+deployed to **GitHub Pages**; built from the `demo-template-illustrative`
+template.
 
-The design is the **Illustrative** style: paper background, wave bands,
-chunky soft-serif type, a photo-collage hero, hand-drawn doodles and a
-marquee strip. All colours come from one set of tokens, so a new brand is a
-palette swap. Everything on the page is placeholder content until a new site
-is set up from it.
+**Status:** demo. Not indexed (`noindex`) until the business confirms its
+details; the booking form is a preview that sends nothing (`BOOKING.demo`).
+What's confirmed, and what's still open to ask: [docs/content-brief.md](docs/content-brief.md).
 
-## Start a new site
-
-1. Create a repo from this template (GitHub: **Use this template**, or
-   `gh repo create <owner>/<New-Business> --template <owner>/demo-template-illustrative --public`)
-   and clone it. Public, because GitHub Pages on a free account needs it.
-2. Open a **new** Claude Code session in the clone and type **`start`**. It
-   asks for the Google Business Profile link and social accounts, fills in
-   the content, restyles the page to the brand, checks it, and publishes it.
-3. Or by hand: fill in every row of [Where things live](#where-things-live),
-   then enable the deploy workflow and turn on Pages (see
-   [Deploy](#deploy-to-github-pages)).
+Live: https://mikejin01.github.io/Heidy-Spa/
 
 ## Run locally
 
@@ -38,12 +26,14 @@ pnpm preview       # serve the build
 
 | To change… | Edit |
 | --- | --- |
-| Business name (also the header/footer wordmark) | [`src/lib/business.js`](src/lib/business.js) — `NAME` |
-| Address, phone/WhatsApp, social accounts, Google listing, map links | `business.js` — `ADDRESS`, `PHONE`, `SOCIAL`, `LINKS` |
+| Business name (also the header/footer wordmark) | [`src/lib/business.js`](src/lib/business.js) — `NAME`; the Chinese name `NAME_ZH` and the Google listing's spelling `LISTED_NAME` |
+| Address, phone/WhatsApp, social accounts, Google listing, map links | `business.js` — `ADDRESS`, `PHONE`, `SOCIAL`, `LINKS` (`PHONE.whatsapp = ''` or an empty `SOCIAL` hides those links) |
 | Hours (page, footer **and** Google schema) | `business.js` — `HOURS`, `HOURS_NOTE` |
 | Services and prices (menu, booking form, footer list) | `business.js` — `SERVICES` (add `prices` per service) |
 | Out-calls on or off (section, nav links, booking choice) | `business.js` — `BOOKING.outcalls` |
 | Booking slot rules and time zone | `business.js` — `BOOKING` |
+| Demo booking (Confirm sends nothing) or WhatsApp delivery | `business.js` — `BOOKING.demo` |
+| Tip floor and late-night start time (menu note) | `business.js` — `POLICIES` |
 | Google rating shown in About + Reviews | `business.js` — `RATING` |
 | Reviews and the reviews-wall layout | `business.js` — `REVIEWS`, `FEED` |
 | Schema.org business type and description | `business.js` — `SCHEMA` |
@@ -78,8 +68,7 @@ src/
 static/assets/brand/       logo mark (SVG, used as a CSS mask so it can be recoloured)
 static/assets/images/      photos + their sources (README)
 docs/content-brief.md      sources, open questions for the business, before-launch list
-CLAUDE.md                  rules for Claude Code sessions; "Setup pending" until the site is set up
-.claude/skills/start/      the one-time `start` setup (deleted when setup is done)
+CLAUDE.md                  rules for Claude Code sessions
 ```
 
 ## How booking works
