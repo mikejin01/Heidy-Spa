@@ -26,7 +26,7 @@ Sources checked 2026-12-03.
 | Out-calls | No (`BOOKING.outcalls: false`). GBP About lists "Onsite services" and "Outdoor services"; nothing else mentions travelling | User, 2026-12-03 |
 | Social | None linked on GBP; no website. Xiaohongshu (小红书) ID 1563148894 on an owner promo photo | GBP owner photo (Jul 2022) |
 | Logo | Drawn mark (four stacked stones, after the storefront sign) in `static/assets/brand/logo-mark.svg`; nothing in `docs/brand/` yet. No logo file: the GBP avatar is a letter "H". Signage: "Heidy & 養生堂 Spa" in white script on a red banner (printed menu); storefront lightbox with a bold outlined "Heidy" script, grey stones and purple orchids | GBP owner photos |
-| Photos | `about.jpg` is the owner's reception photo; the rest is Pexels stock — see `static/assets/images/README.md` | GBP owner photos; Pexels |
+| Photos | `about.jpg` was supplied by the user (license unconfirmed); the rest is Pexels stock — see `static/assets/images/README.md` | User; Pexels |
 
 ## Open — ask the business
 
@@ -34,6 +34,7 @@ Sources checked 2026-12-03.
 | --- | --- |
 | Prices and session lengths | The site uses the printed wall menu (Jun 2025 photo). Confirm it's current, the 60-min length for lymphatic massage (from a review), and the after-11 PM rates. |
 | Logo | Ask for a vector logo, or confirm the drawn stones mark. |
+| About photo license | `about.jpg` (smiling client, shoulder massage) was supplied without a source; it looks like commercial stock. License it, or swap in a free-license or owner photo, before launch. |
 | WhatsApp and texts | Do they take WhatsApp or texts on (929) 888-3116? The site only offers calls (`PHONE.whatsapp = ''`). |
 | Social | Any Instagram, Facebook or TikTok? Their Xiaohongshu ID could be linked once we have the profile URL. |
 | Foot rub description | "After a warm soak" comes from reviews (Epsom salt soak); confirm. |

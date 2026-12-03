@@ -57,7 +57,7 @@ export const COPY = {
 		],
 		quote: '“Deep, hard massage — to relieve your pain and stress.”',
 		cta: 'Plan Your Visit',
-		imageAlt: 'Heidy Spa’s reception corner: a vase of fresh flowers on the table, red chairs and a shelf of gold ornaments',
+		imageAlt: 'A smiling woman relaxing face-down on a massage table while a therapist works on her shoulders',
 		stats: [
 			{ stat: `${RATING.score}★`, label: `${RATING.source} rating` },
 			{ stat: String(RATING.count), label: `${RATING.source} reviews` },

@@ -192,8 +192,7 @@ export const REVIEWS = [
 	}
 ];
 
-// The business's own photo (about) and free-license stock — sources and
-// licenses in static/assets/images/README.md.
+// Stock photos — sources and licenses in static/assets/images/README.md.
 const ASSETS = `${base}/assets`;
 const IMG = `${ASSETS}/images`;
 export const IMAGES = {
